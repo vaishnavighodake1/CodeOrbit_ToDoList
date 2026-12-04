@@ -63,6 +63,6 @@ TaskFlow uses the browser's `localStorage` to save task information. Data is sto
 
 ## Author
 
-Vaishnavi Ghodake
+**Name** Vaishnavi Ghodake
 
 Created as part of the CodeOrbit Tech Full Stack Development Internship.
