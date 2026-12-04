@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A professional task management dashboard to organize daily work.">
+  <title>TaskFlow | Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a href="#" class="brand"><span>✓</span> TaskFlow</a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav>
+        <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+        <a href="#task-section" class="nav-link">☷ My Tasks</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <p>Stay organized.</p>
+        <small>One task at a time.</small>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>Task Dashboard</h1>
+          <p class="subtitle">Plan your work. Make progress every day.</p>
+        </div>
+        <span class="status-badge">● Personal Planner</span>
+      </header>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card">
+          <span>Total Tasks</span>
+          <strong id="total-count">0</strong>
+          <small>All your tasks</small>
+        </article>
+        <article class="stat-card">
+          <span>In Progress</span>
+          <strong id="active-count">0</strong>
+          <small>Tasks to complete</small>
+        </article>
+        <article class="stat-card">
+          <span>Completed</span>
+          <strong id="completed-count">0</strong>
+          <small>Tasks finished</small>
+        </article>
+      </section>
+
+      <section class="progress-card">
+        <div class="progress-heading">
+          <div>
+            <h2>Your progress</h2>
+            <p>Every completed task is a step forward.</p>
+          </div>
+          <strong id="progress-percent">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="task-panel" id="task-section">
+        <div class="section-heading">
+          <div>
+            <h2>My Tasks</h2>
+            <p>Add and organize your daily activities.</p>
+          </div>
+        </div>
+
+        <form id="task-form">
+          <label for="task-input">Task name</label>
+          <div class="task-input-row">
+            <input id="task-input" type="text"
+              placeholder="What do you need to do?"
+              maxlength="200" required>
+            <select id="task-priority" aria-label="Task priority">
+              <option value="Low">Low priority</option>
+              <option value="Medium" selected>Medium priority</option>
+              <option value="High">High priority</option>
+            </select>
+            <input id="task-date" type="date" aria-label="Due date">
+            <button type="submit" class="primary-btn">+ Add Task</button>
+          </div>
+        </form>
+
+        <div class="task-tools">
+          <input id="search-input" type="search"
+            placeholder="Search tasks..." aria-label="Search tasks">
+          <select id="task-filter" aria-label="Filter tasks">
+            <option value="All">All tasks</option>
+            <option value="Active">Active</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <ul id="task-list" aria-live="polite"></ul>
+        <p id="empty-message">No tasks here yet. Add your first task above!</p>
+        <p id="task-count">0 tasks remaining</p>
+      </section>
+
+      <footer>
+        Built with HTML, CSS and JavaScript · TaskFlow
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
